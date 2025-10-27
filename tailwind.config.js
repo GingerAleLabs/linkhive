@@ -9,7 +9,7 @@ module.exports = {
         logoYellow: '#FFCC00',
         logoOrange: '#FF9D00',
         neutralLight:'#FFEFCA',
-        neutralDark:'#B09966',
+        neutralDark:'#b4aa99',
         textColor:"#131313"
       },
     },

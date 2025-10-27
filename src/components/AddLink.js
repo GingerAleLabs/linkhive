@@ -76,12 +76,14 @@ function AddLink() {
             
             return(
                 <div className="p-10 bg-neutralDark text-white flex flex-col items-center gap-4">
-                    <div className="bg-red-600 flex items-center gap-3 w-full md:max-w-2xl">
-                        <img src={linkThumb} className="bg-white"/>
+                    <div className="flex items-center gap-3 w-full md:max-w-2xl">
+                        <img src={linkThumb} className="bg-neutralLight"/>
                         <div className="">
                             <h2 className="text-lg md:text-xl lg:text-2xl font-bold mb-2">{url.value}</h2>
                             <p className="text-textColor text-sm md:text-base">{linkTitle}</p>
-                            <button className="mt-4 bg-logoOrange hover:bg-white text-white px-4 py-2 rounded">Click Me</button>
+                            <form>
+                                <button type="submit"className="mt-4 bg-logoOrange hover:bg-white text-white px-4 py-2 rounded">Save</button>
+                            </form>
                         </div>
                     </div>
                 </div>
