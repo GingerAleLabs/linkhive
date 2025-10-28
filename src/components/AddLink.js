@@ -62,24 +62,40 @@ function AddLink() {
         //TODO notify parent component, modify the global state
     }
 
+    var stateComponent = '';
+
     switch(uiState){
+
         case 'start':
-            return(
+            stateComponent = (
                 <AddLinkStateStart urlInputComplete={urlInputComplete}/>
-            )
+            );
+            break;
         case 'retrievingLink':
-            return (
+            stateComponent = (
                 //TODO: useEffect to retrieve metadata and double check that the url is not broken
                 <p>TODO</p>
-            )
+            );
+            break;
         case 'addingLink':
             var categories = ["travels", "makeup", "psychology", "masters"]; //TODO
-            return(
+            stateComponent = (
                 <AddLinkStateAddingLink url={url.current} thumb={thumb} title={title} categories={categories} metaInputComplete={metaInputComplete}/>
-            )
-        default:
-            return (<></>);
+            );
+            break;
+        default: break;
     }
+
+    return (
+        <div className="p-10 text-white flex flex-col items-center gap-5">
+            
+            <h2 className="font-handwriting text-3xl lg:text-6xl mb-2 mt-5">Add a link to the hive</h2>
+
+            {stateComponent}
+
+        </div>
+    )
+
 }
 
 export default AddLink

@@ -17,3 +17,5 @@ textarea {
 input {
   @apply px-4 py-2 text-textColor border border-gray-300 rounded-lg focus:outline-none focus:border-transparent focus:ring-2 focus:ring-logoOrange
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Cookie&display=swap');

@@ -10,8 +10,12 @@ module.exports = {
         logoOrange: '#FF9D00',
         neutralLight:'#FFEFCA',
         neutralDark:'#b4aa99',
-        textColor:"#131313"
+        textColor:"#131313",
+        translucent:'#FFEFCA44'
       },
+      fontFamily: {
+        'handwriting': ['Cookie']
+      }
     },
   },
   plugins: [],

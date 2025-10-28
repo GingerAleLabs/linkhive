@@ -64,9 +64,7 @@ function AddLinkStateAddingLink({url, thumb, title, categories, metaInputComplet
     //-----------------------------------------------
 
     return(
-        <div className="p-10 bg-neutralDark text-white flex flex-col items-center gap-5">
-            
-            <h2 className="text-3xl lg:text-4xl font-bold mb-2 mt-5">Add new link</h2>
+        <>
             <a target="_blank" href={normalizeUrl(url)} className="hover:text-logoYellow text-lg lg:text-xl">{url}</a>
             
             <div className="flex flex-col md:flex-row gap-3 w-full md:max-w-2xl mt-3">
@@ -87,7 +85,7 @@ function AddLinkStateAddingLink({url, thumb, title, categories, metaInputComplet
                     </form>
                 </div>
             </div>
-        </div>
+        </>
     )
 }
 
