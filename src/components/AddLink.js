@@ -1,6 +1,10 @@
 import { useState, useRef } from "react"
+
 import AddLinkStateStart from "./AddLinkStateStart";
 import AddLinkStateAddingLink from "./AddLinkStateAddingLink";
+
+import { useDispatch, useSelector } from "react-redux";
+import { addLink, removeLink } from "../redux/linksSlice";
 
 function AddLink() {
 
@@ -34,7 +38,7 @@ function AddLink() {
         TODO
     */
     var thumb = "https://placehold.co/150";
-    var title = "TaiChi Journey on Instagram: Don’t forget to follow @taichi__journey for more easy and effective workouts!";
+    var title = "Bla bla bla dedscription TODO";
     
 
 
@@ -89,7 +93,7 @@ function AddLink() {
     return (
         <div className="p-10 text-white flex flex-col items-center gap-5">
             
-            <h2 className="font-handwriting text-3xl lg:text-6xl mb-2 mt-5">Add a link to the hive</h2>
+            <h2 className="font-handwriting text-4xl md:text-6xl mb-2 mt-5">Add a link to the hive</h2>
 
             {stateComponent}
 
