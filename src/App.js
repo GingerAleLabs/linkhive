@@ -1,6 +1,6 @@
 import Header from "./components/Header";
 import AddLink from "./components/AddLink";
-import CategoriesAccordion from "./components/CategoriesAccordion";
+import CategoriesSection from "./components/CategoriesSection";
 import Footer from "./components/Footer";
 
 
@@ -13,7 +13,7 @@ function App() {
         <Header/>
         <AddLink/>
       </div>
-      <CategoriesAccordion/>
+      <CategoriesSection/>
       <Footer/>
     </>
   )

@@ -1,6 +1,7 @@
 import { useSelector } from "react-redux";
+import CategorySection from "./CategorySection";
 
-function CategoriesAccordion() {
+function CategoriesSection() {
   const linksByCategory = useSelector((state) => state.links.linksByCategory);
 
   console.log(linksByCategory);
@@ -9,27 +10,24 @@ function CategoriesAccordion() {
     return (
       <div className="p-10 bg-logoYellow text-textColor">
         <h2 className="font-handwriting text-4xl md:text-6xl mb-2 mt-5">Your links</h2>
-        <p>No links found.</p>
+        <p>Add your first link!</p>
       </div>
     );
   }
 
   return (
     <div className="p-10 bg-logoYellow text-textColor">
+      
       <h2 className="font-handwriting text-3xl md:text-6xl mb-2 mt-5">Your links</h2>
 
-      {Object.entries(linksByCategory).map(([category, links]) => (
-        <div key={category} className="mb-4">
-          <h3 className="text-xl font-bold mb-1">{category}</h3>
-          {links.map((link) => (
-            <p key={link.url} className="pl-4">
-              {link.title}
-            </p>
-          ))}
-        </div>
-      ))}
+      {
+        Object.entries(linksByCategory).map(([category, links]) => (
+          <CategorySection key={category} category={category} links={links}/>
+        ))
+      }
+
     </div>
   );
 }
 
-export default CategoriesAccordion;
+export default CategoriesSection;
