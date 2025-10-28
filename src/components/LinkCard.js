@@ -1,22 +1,29 @@
+import { useState } from "react";
+
 function LinkCard({ link }) {
-  return (
-    <div className="bg-white rounded-lg shadow-md overflow-hidden w-64 m-2">
-      {link.thumbnail && (
-        <img src={link.thumbnail} alt={link.title} className="w-full h-32 object-cover" />
-      )}
-      <div className="p-4">
-        <a
-          href={link.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-semibold text-logoOrange hover:underline"
-        >
-          {link.title}
-        </a>
-        {link.notes && <p className="text-sm text-gray-500 mt-1">{link.notes}</p>}
+
+    //TODO
+    const fallbackImage = "https://placehold.co/150"
+    const [imgSrc, setImgSrc] = useState(link.thumbnail || fallbackImage);
+
+    return (
+        <div className="hexagon relative w-80 h-80 m-2 shadow-lg overflow-hidden bg-neutralLight">
+        {link.thumbnail && (
+            <img
+                src={imgSrc}
+                alt={link.url}
+                className="w-full h-full object-cover"
+                onError={() => setImgSrc(fallbackImage)}
+            />
+        )}
+
+      <div className="absolute bottom-0 bg-black bg-opacity-50 w-full h-1/3 text-white text-center p-4 text-sm">
+        {link.notes}
       </div>
     </div>
   );
 }
+
+
 
 export default LinkCard

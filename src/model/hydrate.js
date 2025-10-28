@@ -39,9 +39,6 @@ export default function getLinksFromLocalStorage(){
             thumbnail: "https://developer.mozilla.org/mdn-social-share.cd6c4a5a.png",
             createdAt: "2025-10-25T13:00:00Z",
             },
-        ],
-
-        "Inspiration": [
             {
             id: "5",
             url: "https://www.behance.net/",
@@ -117,9 +114,6 @@ export default function getLinksFromLocalStorage(){
             thumbnail: "https://javascript.info/img/logo.png",
             createdAt: "2025-10-23T13:00:00Z",
             },
-        ],
-
-        "Productivity": [
             {
             id: "13",
             url: "https://notion.so/",

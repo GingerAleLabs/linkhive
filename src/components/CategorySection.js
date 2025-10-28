@@ -8,7 +8,10 @@ function CategorySection({ category, links }) {
 
     return (
         <div className="mb-6">
-        <h3 className="text-xl font-bold mb-2">{category}</h3>
+
+        <h3 className="text-xl font-bold mt-16 mb-4">{category}</h3>
+        <hr className="mb-8"/>
+
         <div className="flex flex-wrap">
             {links.slice(0, displayCount).map((link) => (
             <LinkCard key={link.url} link={link} />
