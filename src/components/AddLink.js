@@ -42,7 +42,25 @@ function AddLink() {
         STATE ADDING_LINK
 
     */
+    var note = useRef('');
+    var category = useRef('');
+    const metaInputComplete = (inputNote, inputCategory) => {
+        note.current = inputNote;
+        category.current = inputCategory;
+        
+        const newLink = {
+            url: url.current,
+            thumb: thumb,
+            note: note.current,
+            category: category.current,
+            timestamp: new Date()
+        }
 
+        console.log(newLink);
+
+        setUiState('start'); //user can add an other link if they want
+        //TODO notify parent component, modify the global state
+    }
 
     switch(uiState){
         case 'start':
@@ -55,8 +73,9 @@ function AddLink() {
                 <p>TODO</p>
             )
         case 'addingLink':
+            var categories = ["travels", "makeup", "psychology", "masters"]; //TODO
             return(
-                <AddLinkStateAddingLink url={url.current} thumb={thumb} title={title} />
+                <AddLinkStateAddingLink url={url.current} thumb={thumb} title={title} categories={categories} metaInputComplete={metaInputComplete}/>
             )
         default:
             return (<></>);
