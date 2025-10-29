@@ -3,7 +3,7 @@ import { createLink } from "../model/linkCrud";
 import getLinksFromLocalStorage from "../model/hydrate"
 
 const initialState = {
-  linksByCategory: getLinksFromLocalStorage()
+  linksByCategory: {} //start empty
 };
 
 const linksSlice = createSlice({
