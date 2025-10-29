@@ -6,6 +6,8 @@ import CategoryCard from "./CategoryCard";
 function CategoriesSection() {
   const linksByCategory = useSelector((state) => state.links.linksByCategory);
 
+  //console.log(linksByCategory)
+
   const [category, setCategory] = useState("");
 
   const handleCategoryclick = (cat) => {
