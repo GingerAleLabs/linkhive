@@ -1,4 +1,4 @@
-import logo from "../logo.svg"
+import logo from "../logo_name.svg"
 
 function Header() {
   return (
@@ -10,15 +10,6 @@ function Header() {
                 src={logo}
                 alt="LinkHive"
                 className="h-16 md:h-20 w-auto"
-                />
-            </div>
-
-            {/* Search bar */}
-            <div className="flex-1 max-w-44 mx-4">
-                <input
-                type="text"
-                placeholder="Search links..."
-                className="w-full"
                 />
             </div>
         </nav>

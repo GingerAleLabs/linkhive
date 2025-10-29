@@ -6,6 +6,7 @@ import AddLinkStateAddingLink from "./AddLinkStateAddingLink";
 import { useDispatch, useSelector } from "react-redux";
 import { addLink, removeLink } from "../redux/linksSlice";
 import { createLink } from "../model/linkCrud";
+import AddLinkStateRetrievingLink from "./AddLinkStateRetrievingLink";
 
 function AddLink() {
 
@@ -34,7 +35,7 @@ function AddLink() {
     var url = useRef('');
     const urlInputComplete = (inputUrl) => {
         url.current = inputUrl;
-        setUiState('addingLink'); //TODO should be retrievingLink
+        setUiState('retrievingLink');
     }
     
     /*
@@ -42,9 +43,13 @@ function AddLink() {
         this will set the variables thumb + title
         TODO
     */
-    var thumbnail = "https://placehold.co/150";
-    var title = "Bla bla bla description TODO";
-    
+    var thumbnail = useRef('');
+    var title = useRef('');
+    const linkRetrievalComplete = (retrievedTitle, retrievedThumb) => {
+        title.current = retrievedTitle || "Add a description for your link";
+        thumbnail.current = retrievedThumb || "https://placehold.co/150";
+        setUiState('addingLink')
+    }
 
 
     /*
@@ -57,11 +62,11 @@ function AddLink() {
         notes.current = inputNote;
         category.current = inputCategory;
         
-        const newLink = createLink(url.current, notes.current, thumbnail);
+        const newLink = createLink(url.current, notes.current, thumbnail.current);
         dispatch(addLink({ category: inputCategory, link: newLink }));
 
         setUiState('start'); //user can add an other link if they want
-        //TODO notify parent component, modify the global state
+        //TODO notify parent component
     }
 
     var stateComponent = '';
@@ -75,14 +80,13 @@ function AddLink() {
             break;
         case 'retrievingLink':
             stateComponent = (
-                //TODO: useEffect to retrieve metadata and double check that the url is not broken
-                <p>TODO</p>
+                <AddLinkStateRetrievingLink url={url.current} linkRetrievalComplete={linkRetrievalComplete} />
             );
             break;
         case 'addingLink':
             var categories = Object.keys(linksByCategory);
             stateComponent = (
-                <AddLinkStateAddingLink url={url.current} thumb={thumbnail} title={title} categories={categories} metaInputComplete={metaInputComplete}/>
+                <AddLinkStateAddingLink url={url.current} thumb={thumbnail.current} title={title.current} categories={categories} metaInputComplete={metaInputComplete}/>
             );
             break;
         default: break;

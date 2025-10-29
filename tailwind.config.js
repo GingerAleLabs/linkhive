@@ -11,7 +11,8 @@ module.exports = {
         neutralLight:'#FFEFCA',
         neutralDark:'#b4aa99',
         textColor:"#131313",
-        translucent:'#FFEFCA44'
+        translucent:'#FFEFCA44',
+        translucentOpaque:'#FFEFCA99',
       },
       fontFamily: {
         'handwriting': ['Cookie']

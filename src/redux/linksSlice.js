@@ -1,6 +1,4 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { createLink } from "../model/linkCrud";
-import getLinksFromLocalStorage from "../model/hydrate"
 
 const initialState = {
   linksByCategory: {} //start empty

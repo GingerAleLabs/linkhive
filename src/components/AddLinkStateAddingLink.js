@@ -1,5 +1,6 @@
 import CategorySelect from "./utils/CategorySelect";
 import { useState, useRef, useEffect } from "react";
+import normalizeUrl from "./utils/normalizeUrl";
 
 function AddLinkStateAddingLink({url, thumb, title, categories, metaInputComplete}){
     
@@ -29,18 +30,6 @@ function AddLinkStateAddingLink({url, thumb, title, categories, metaInputComplet
     }
     //-----------------------------------------------
 
-
-    //Url -------------------------------------------
-    const normalizeUrl = (u) => {
-        if (!url) return url; // handle empty or undefined
-        // Check if url starts with http:// or https:// (case-insensitive)
-        if (!/^https?:\/\//i.test(url)) {
-            return `https://${url}`;
-        }
-        return url;
-    }
-    //-----------------------------------------------
-
     //Form handling ---------------------------------
     const getIsFormValid = () => {
         const isValid =
@@ -65,13 +54,21 @@ function AddLinkStateAddingLink({url, thumb, title, categories, metaInputComplet
 
     return(
         <>
-            <a target="_blank" href={normalizeUrl(url)} className="hover:text-logoYellow text-lg lg:text-xl">{url}</a>
             
-            <div className="flex flex-col md:flex-row gap-3 w-full md:max-w-2xl mt-3">
+            <div className="bg-translucentOpaque flex flex-col md:flex-row gap-3 w-full md:max-w-2xl mt-3 rounded-xl p-10">
                 
-                <img src={thumb} alt={title} className="bg-neutralLight w-full h-full md:w-48 md:h-48 mt-0"/>
+                <div className="bg-neutralDark w-48 h-48 mt-0 flex items-center justify-center overflow-hidden">
+                    <img
+                        className="w-full h-full object-cover"
+                        src={thumb}
+                        alt={title}
+                    />
+                </div>
                 
                 <div className=" w-full">
+
+                    <a target="_blank" href={normalizeUrl(url)} className="mb-2 hover:text-logoOrange text-textColor text-md lg:text-lg line-clamp-1 ">{url}</a>
+            
                     <form onSubmit={handleSubmit} >
                         <textarea
                             ref={textAreaRef}

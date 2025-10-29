@@ -23,3 +23,12 @@ input {
 .hexagon {
   clip-path: polygon(0% 85%, 50% 100%, 100% 85%, 100% 15%, 50% 0%, 0% 15%);
 }
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.slow-spin {
+  animation: slow-spin 5s linear infinite;
+}

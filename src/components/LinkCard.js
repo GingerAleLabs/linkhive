@@ -6,6 +6,9 @@ function LinkCard({ link }) {
     const fallbackImage = "https://placehold.co/150"
     const [imgSrc, setImgSrc] = useState(link.thumbnail || fallbackImage);
 
+    console.log(link);
+    console.log(imgSrc);
+
     return (
   <div className="hexagon relative w-80 h-80 m-2 shadow-lg overflow-hidden bg-neutralLight">
     {link.thumbnail && (
