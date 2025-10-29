@@ -32,8 +32,9 @@ function CategoriesSection() {
             {Object.entries(linksByCategory).map(([cat, links]) => (
 
               //for each category, I print a card with the image of the first link and the name
+              //assuming, by design, I don't have any empty categories
               <CategoryCard 
-                category={cat} link={links[0]} onClick={() => handleCategoryclick(cat)} /> //assuming I don't have any empty categories
+                key={cat} category={cat} link={links[0]} onClick={() => handleCategoryclick(cat)} />
               
             ))}
           </div>
@@ -49,7 +50,7 @@ function CategoriesSection() {
               <h2 className="text-xl font-semibold mb-6 mt-12">Categories</h2>
               <nav className="flex flex-col gap-3 items-start">
                 {Object.keys(linksByCategory).map((cat) => (
-                  <button className="hover:text-logoOrange" key={cat} onClick={() => handleCategoryclick(cat)}>{cat}</button>
+                  <button className="hover:text-logoOrange text-left" key={cat} onClick={() => handleCategoryclick(cat)}>{cat}</button>
                 ))}
               </nav>
             </aside>

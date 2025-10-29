@@ -15,7 +15,8 @@ module.exports = {
       },
       fontFamily: {
         'handwriting': ['Cookie']
-      }
+      },
+      plugins: [require('@tailwindcss/line-clamp')],
     },
   },
   plugins: [],
