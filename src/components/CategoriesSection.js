@@ -1,8 +1,17 @@
 import { useSelector } from "react-redux";
+import {useState} from "react";
 import CategorySection from "./CategorySection";
+import CategoryCard from "./CategoryCard";
 
 function CategoriesSection() {
   const linksByCategory = useSelector((state) => state.links.linksByCategory);
+
+  const [category, setCategory] = useState("");
+
+  const handleCategoryclick = (cat) => {
+    //alert ("You clicked "+cat);
+    setCategory(cat)
+  }
 
   if (!linksByCategory || Object.keys(linksByCategory).length === 0) {
     return (
@@ -14,14 +23,43 @@ function CategoriesSection() {
   }
 
   return (
-    <div className="p-10 bg-gradient-to-br from-logoYellow to-logoOrange text-white">
-      
-      <h2 className="font-handwriting text-3xl md:text-6xl mb-2 mt-5">Your link hive</h2>
+    <div className="bg-gradient-to-br from-logoYellow to-logoOrange text-white">
 
       {
-        Object.entries(linksByCategory).map(([category, links]) => (
-          <CategorySection key={category} category={category} links={links}/>
-        ))
+        //if I'm not showing a specific category, I'll display all the available categories
+        category === "" && (
+          <div className="p-10 flex flex-wrap gap-4 items-center">
+            {Object.entries(linksByCategory).map(([cat, links]) => (
+
+              //for each category, I print a card with the image of the first link and the name
+              <CategoryCard 
+                category={cat} link={links[0]} onClick={() => handleCategoryclick(cat)} /> //assuming I don't have any empty categories
+              
+            ))}
+          </div>
+        )
+      }
+      
+      {
+        //Otherwise I print out a sidebar menu and the specific section
+        category !== "" && (
+          <div className="flex">
+            {/* Sidebar */}
+            <aside className="w-48 bg-translucent shadow-lg text-textColor p-4 flex flex-col">
+              <h2 className="text-xl font-semibold mb-6 mt-12">Categories</h2>
+              <nav className="flex flex-col gap-3 items-start">
+                {Object.keys(linksByCategory).map((cat) => (
+                  <button className="hover:text-logoOrange" key={cat} onClick={() => handleCategoryclick(cat)}>{cat}</button>
+                ))}
+              </nav>
+            </aside>
+
+            {/* Main Content */}
+            <main className="flex-1 p-6 ">
+              <CategorySection category={category} links={linksByCategory[category]} />
+            </main>
+          </div>
+        ) 
       }
 
     </div>
