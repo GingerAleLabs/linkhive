@@ -14,6 +14,13 @@ function AddLink() {
     const linksByCategory = useSelector((state) => state.links.linksByCategory);
     const dispatch = useDispatch();
 
+    //refs to the variables that will be valorized step by step
+    var url = useRef('');
+    var thumbnail = useRef('');
+    var title = useRef('');
+    var notes = useRef('');
+    var category = useRef('');
+
     /*
         UI can be in the following states:
         - start: displays input for a link
@@ -32,19 +39,26 @@ function AddLink() {
         urlInputComplete modifies the url variable with the user input
         and subsequently changes the ui state of the AddLink component
     */
-    var url = useRef('');
+    
     const urlInputComplete = (inputUrl) => {
         url.current = inputUrl;
         setUiState('retrievingLink');
     }
     
+    //In case the user cancels the new link, or something is wrong with the link provided
+    //Brings the UI back to the state start
+    const backToStart = () => {
+        url.current = '';
+        thumbnail.current = '';
+        title.current = '';
+        notes.current = '';
+        category.current = '';
+        setUiState('start');
+    }
+
     /*
         STATE RETRIEVING_LINK
-        this will set the variables thumb + title
-        TODO
     */
-    var thumbnail = useRef('');
-    var title = useRef('');
     const linkRetrievalComplete = (retrievedTitle, retrievedThumb) => {
         title.current = retrievedTitle || "Add a description for your link";
         thumbnail.current = retrievedThumb || "https://placehold.co/150";
@@ -56,8 +70,6 @@ function AddLink() {
         STATE ADDING_LINK
 
     */
-    var notes = useRef('');
-    var category = useRef('');
     const metaInputComplete = (inputNote, inputCategory) => {
         notes.current = inputNote;
         category.current = inputCategory;
@@ -80,13 +92,16 @@ function AddLink() {
             break;
         case 'retrievingLink':
             stateComponent = (
-                <AddLinkStateRetrievingLink url={url.current} linkRetrievalComplete={linkRetrievalComplete} />
+                <AddLinkStateRetrievingLink 
+                    url={url.current} linkRetrievalComplete={linkRetrievalComplete} backToStart={backToStart}/>
             );
             break;
         case 'addingLink':
             var categories = Object.keys(linksByCategory);
             stateComponent = (
-                <AddLinkStateAddingLink url={url.current} thumb={thumbnail.current} title={title.current} categories={categories} metaInputComplete={metaInputComplete}/>
+                <AddLinkStateAddingLink 
+                    url={url.current} thumb={thumbnail.current} title={title.current} categories={categories} 
+                    metaInputComplete={metaInputComplete}  backToStart={backToStart}/>
             );
             break;
         default: break;

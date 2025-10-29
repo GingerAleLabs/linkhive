@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import normalizeUrl from "./utils/normalizeUrl";
 import logo from "../logo.svg"
 
-export default function AddLinkStateRetrievingLink({url, linkRetrievalComplete}){
+export default function AddLinkStateRetrievingLink({url, linkRetrievalComplete, backToStart}){
     
     const normalizedUrl = normalizeUrl(url);
 
