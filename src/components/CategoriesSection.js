@@ -1,18 +1,19 @@
-import { useSelector } from "react-redux";
-import {useState} from "react";
+import { useSelector, useDispatch } from "react-redux";
+
 import CategorySection from "./CategorySection";
 import CategoryCard from "./CategoryCard";
+import { setOpenCategory } from "../redux/uiSlice";
 
 function CategoriesSection() {
   const linksByCategory = useSelector((state) => state.links.linksByCategory);
 
   //console.log(linksByCategory)
-
-  const [category, setCategory] = useState("");
+  const openCategory = useSelector((state) => state.ui.openCategory);
+  const dispatch = useDispatch();
 
   const handleCategoryclick = (cat) => {
     //alert ("You clicked "+cat);
-    setCategory(cat)
+    dispatch(setOpenCategory(cat));
   }
 
   if (!linksByCategory || Object.keys(linksByCategory).length === 0) {
@@ -29,7 +30,7 @@ function CategoriesSection() {
 
       {
         //if I'm not showing a specific category, I'll display all the available categories
-        category === "" && (
+        openCategory === "" && (
           <div className="p-10 flex flex-wrap gap-4  justify-center">
             {Object.entries(linksByCategory).map(([cat, links]) => (
 
@@ -45,14 +46,14 @@ function CategoriesSection() {
       
       {
         //Otherwise I print out a sidebar menu and the specific section
-        category !== "" && (
+        openCategory !== "" && (
           <div className = "flex">
             {/* Sidebar */}
             <aside className = "w-48 bg-translucent shadow-lg text-textColor p-4 flex flex-col">
               
               <button className="text-xl text-left font-semibold mb-6 mt-12 hover:text-logoOrange"
                 onClick = {() => handleCategoryclick("")}>
-                Categories
+                Your categories
               </button>
               
               <nav className = "flex flex-col gap-3 items-start">
@@ -65,7 +66,7 @@ function CategoriesSection() {
 
             {/* Main Content */}
             <main className="flex-1 p-6 ">
-              <CategorySection category={category} links={linksByCategory[category]} />
+              <CategorySection category={openCategory} links={linksByCategory[openCategory]} />
             </main>
           </div>
         ) 

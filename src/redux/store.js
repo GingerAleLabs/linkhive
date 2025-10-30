@@ -1,5 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
+
 import linksReducer from "./linksSlice";
+import uiReducer from "./uiSlice"
+
+//links persistence
 import { persistStore, persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage"; // localStorage
 
@@ -15,6 +19,7 @@ const persistedReducer = persistReducer(persistConfig, linksReducer);
 export const store = configureStore({
   reducer: {
     links: persistedReducer,
+    ui: uiReducer
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
