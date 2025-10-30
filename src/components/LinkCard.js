@@ -1,10 +1,12 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 import { useDispatch} from "react-redux";
 import { removeLink } from "../redux/linksSlice";
 
 import { TrashIcon } from "@heroicons/react/20/solid";
 import { PencilSquareIcon } from "@heroicons/react/20/solid";
+
+import { Dialog, DialogTitle, DialogPanel, Transition, TransitionChild } from "@headlessui/react";
 
 function LinkCard({ category, link, isOnlyChild }) {
 
@@ -13,6 +15,8 @@ function LinkCard({ category, link, isOnlyChild }) {
     const [imgSrc, setImgSrc] = useState(link.thumbnail || fallbackImage);
 
     const [isOverlayShown, setIsOverlayShown] = useState(false);
+
+    const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
 
     const dispatch = useDispatch();
 
@@ -27,7 +31,7 @@ function LinkCard({ category, link, isOnlyChild }) {
     }
 
     const handleEditClick = () =>{
-        //TODO
+        setIsEditDialogOpen(true);
     }
 
     return (
@@ -90,6 +94,49 @@ function LinkCard({ category, link, isOnlyChild }) {
                     <button><PencilSquareIcon onClick={handleEditClick} className="w-5 h-5 hover:text-logoOrange"/></button>
                     </div>
             </div>
+        )}
+
+        {isEditDialogOpen && (
+            <Transition appear show={isEditDialogOpen} as={Fragment}>
+                <Dialog as="div" className="relative z-50" onClose={() => setIsEditDialogOpen(false)}>
+                
+                    {/* Background overlay */}
+                    <TransitionChild as={Fragment}
+                        enter="ease-out duration-300" enterFrom="opacity-0" enterTo="opacity-100"
+                        leave="ease-in duration-200" leaveFrom="opacity-100" leaveTo="opacity-0"
+                    >
+                        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" />
+                    </TransitionChild>
+
+                    {/* Centered panel */}
+                    <div className="fixed inset-0 flex items-center justify-center p-4">
+                        <TransitionChild as={Fragment}
+                            enter="ease-out duration-300" enterFrom="opacity-0 scale-95 translate-y-4" enterTo="opacity-100 scale-100 translate-y-0"
+                            leave="ease-in duration-200" leaveFrom="opacity-100 scale-100 translate-y-0" leaveTo="opacity-0 scale-95 translate-y-4"
+                        >
+                            <DialogPanel
+                                className="w-full max-w-2xl  md:max-h-[80vh] md:h-auto md:w-1/2
+                                bg-white rounded-2xl p-6  shadow-xl overflow-y-auto"
+                            >
+                                <DialogTitle className="text-xl font-semibold mb-4">
+                                    Edit link
+                                </DialogTitle>
+
+                                    <p className="text-textColor mb-6">
+                                    This modal takes up half the screen on desktop and full screen on mobile.
+                                    </p>
+
+                                <button
+                                    onClick={() => setIsEditDialogOpen(false)}
+                                    className="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300"
+                                    >
+                                    Close
+                                </button>
+                            </DialogPanel>
+                        </TransitionChild>
+                    </div> {/*centered panel*/}
+                </Dialog>
+            </Transition>
         )}
 
     </div>
