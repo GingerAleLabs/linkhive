@@ -8,7 +8,7 @@ function CategoriesSection() {
     const linksByCategory = useSelector((state) => state.links.linksByCategory);
     const dispatch = useDispatch();
 
-    console.log(linksByCategory)
+    //console.log(linksByCategory)
     
     const openCategory = useSelector((state) => state.ui.openCategory);
     //if that catgory no longer exists, maybe because it was deleted,

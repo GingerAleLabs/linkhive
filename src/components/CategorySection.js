@@ -20,7 +20,7 @@ export default function CategorySection({ category, links }) {
 
             <div className="p-2 flex flex-wrap gap-4 justify-center">
                 {displayedLinks.map((link) => (
-                    <LinkCard key={link.id} link={link} category={category} />
+                    <LinkCard key={link.id} link={link} category={category} isOnlyChild={links.length==1}/>
                 ))}
             </div>
 

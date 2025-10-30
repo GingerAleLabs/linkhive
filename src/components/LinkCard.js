@@ -8,6 +8,9 @@ import { PencilSquareIcon } from "@heroicons/react/20/solid";
 
 import { Dialog, DialogTitle, DialogPanel, Transition, TransitionChild } from "@headlessui/react";
 
+import EditLink from "./EditLink";
+import { editLink } from "../redux/linksSlice";
+
 function LinkCard({ category, link, isOnlyChild }) {
 
     //TODO
@@ -96,6 +99,7 @@ function LinkCard({ category, link, isOnlyChild }) {
             </div>
         )}
 
+        {/* Edit dialog */}
         {isEditDialogOpen && (
             <Transition appear show={isEditDialogOpen} as={Fragment}>
                 <Dialog as="div" className="relative z-50" onClose={() => setIsEditDialogOpen(false)}>
@@ -115,23 +119,33 @@ function LinkCard({ category, link, isOnlyChild }) {
                             leave="ease-in duration-200" leaveFrom="opacity-100 scale-100 translate-y-0" leaveTo="opacity-0 scale-95 translate-y-4"
                         >
                             <DialogPanel
-                                className="w-full max-w-2xl  md:max-h-[80vh] md:h-auto md:w-1/2
+                                className="w-full md:max-h-[80vh] md:h-auto md:w-auto
                                 bg-white rounded-2xl p-6  shadow-xl overflow-y-auto"
                             >
                                 <DialogTitle className="text-xl font-semibold mb-4">
                                     Edit link
                                 </DialogTitle>
 
-                                    <p className="text-textColor mb-6">
-                                    This modal takes up half the screen on desktop and full screen on mobile.
-                                    </p>
-
-                                <button
-                                    onClick={() => setIsEditDialogOpen(false)}
-                                    className="px-4 py-2 bg-gray-200 rounded-md hover:bg-gray-300"
-                                    >
-                                    Close
-                                </button>
+                                <EditLink
+                                    url={link.url}
+                                    thumb={link.thumbnail}
+                                    oldNotes={link.notes}
+                                    oldCategory={category}
+                                    onSave={(newNotes, newCategory)=>{
+                                        setIsEditDialogOpen(false);
+                                        //edit the model
+                                        dispatch( editLink({
+                                            id:link.id,
+                                            oldCategory: category,
+                                            newCategory: newCategory,
+                                            notes: newNotes
+                                        }))
+                                    }}
+                                    onCancel={()=> {
+                                        setIsEditDialogOpen(false);
+                                    }}
+                                />
+                                
                             </DialogPanel>
                         </TransitionChild>
                     </div> {/*centered panel*/}

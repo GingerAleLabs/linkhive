@@ -100,10 +100,9 @@ function AddLink() {
             );
             break;
         case 'addingLink':
-            var categories = Object.keys(linksByCategory);
             stateComponent = (
                 <AddLinkStateAddingLink 
-                    url={url.current} thumb={thumbnail.current} title={title.current} categories={categories} 
+                    url={url.current} thumb={thumbnail.current} title={title.current} 
                     metaInputComplete={metaInputComplete}  backToStart={backToStart}/>
             );
             break;

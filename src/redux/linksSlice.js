@@ -38,9 +38,38 @@ const linksSlice = createSlice({
         },
 
         editLink: (state, action) => {
-        const { category, id, updates } = action.payload;
-        const link = state.linksByCategory[category]?.find((l) => l.id === id);
-        if (link) Object.assign(link, updates);
+
+            const { id, oldCategory, newCategory, notes } = action.payload;
+
+            const oldLinks = state.linksByCategory[oldCategory];
+            if (!oldLinks) return;
+
+            const linkIndex = oldLinks.findIndex(l => l.id === id);
+            if (linkIndex === -1) return;
+
+            const link = oldLinks[linkIndex];
+
+            // Update editable fields
+            link.notes = notes;
+
+            // If category changed, move the link
+            if (oldCategory !== newCategory) {
+                // Remove from old category
+                oldLinks.splice(linkIndex, 1);
+
+                // Delete old category if now empty
+                if (oldLinks.length === 0) {
+                delete state.linksByCategory[oldCategory];
+                }
+
+                // Create new category if needed
+                if (!state.linksByCategory[newCategory]) {
+                state.linksByCategory[newCategory] = [];
+                }
+
+                // Add the link to the new category
+                state.linksByCategory[newCategory].unshift(link);
+            }
         }
 
   },
