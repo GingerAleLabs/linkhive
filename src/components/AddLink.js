@@ -8,6 +8,8 @@ import { addLink, removeLink } from "../redux/linksSlice";
 import { createLink } from "../model/linkCrud";
 import AddLinkStateRetrievingLink from "./AddLinkStateRetrievingLink";
 
+import { setOpenCategory } from "../redux/uiSlice";
+
 function AddLink() {
 
     //redux => global state
@@ -78,7 +80,8 @@ function AddLink() {
         dispatch(addLink({ category: inputCategory, link: newLink }));
 
         setUiState('start'); //user can add an other link if they want
-        //TODO notify parent component
+        
+        dispatch(setOpenCategory(inputCategory));
     }
 
     var stateComponent = '';

@@ -19,7 +19,7 @@ const linksSlice = createSlice({
       if (!state.linksByCategory[category]) {
         state.linksByCategory[category] = [];
       }
-      state.linksByCategory[category].push(link);
+      state.linksByCategory[category].unshift(link); //add the new link as the first element of the array
     },
 
     removeLink: (state, action) => {

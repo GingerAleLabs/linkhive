@@ -40,7 +40,6 @@ function AddLinkStateAddingLink({url, thumb, title, categories, metaInputComplet
 
     const handleSubmit = (e) => {
         try{
-            console.log("All done here");
             metaInputComplete(note, category)
         }
         catch (exc){
