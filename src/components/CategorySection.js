@@ -11,7 +11,7 @@ export default function CategorySection({ category, links }) {
     <div className="mb-6">
         <h2 className="font-handwriting text-3xl md:text-6xl mb-2 mt-5">{category}</h2>
 
-        <div className="p-2 flex flex-wrap gap-4">
+        <div className="p-2 flex flex-wrap gap-4 justify-center">
             {displayedLinks.map((link) => (
             <LinkCard key={link.id} link={link} />
             ))}

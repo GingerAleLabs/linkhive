@@ -13,7 +13,7 @@ function CategoryCard({category, link, onClick}) {
 
     return (
         <div 
-          className="hexagon relative w-80 h-80 m-2 shadow-lg overflow-hidden bg-neutralLight" 
+          className="hexagon relative w-72 h-72 m-2 shadow-lg overflow-hidden bg-neutralLight" 
           onClick={onClick}>
         {link.thumbnail && (
             <img

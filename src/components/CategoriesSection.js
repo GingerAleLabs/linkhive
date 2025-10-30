@@ -30,7 +30,7 @@ function CategoriesSection() {
       {
         //if I'm not showing a specific category, I'll display all the available categories
         category === "" && (
-          <div className="p-10 flex flex-wrap gap-4 items-center">
+          <div className="p-10 flex flex-wrap gap-4  justify-center">
             {Object.entries(linksByCategory).map(([cat, links]) => (
 
               //for each category, I print a card with the image of the first link and the name
@@ -46,15 +46,21 @@ function CategoriesSection() {
       {
         //Otherwise I print out a sidebar menu and the specific section
         category !== "" && (
-          <div className="flex">
+          <div className = "flex">
             {/* Sidebar */}
-            <aside className="w-48 bg-translucent shadow-lg text-textColor p-4 flex flex-col">
-              <h2 className="text-xl font-semibold mb-6 mt-12">Categories</h2>
-              <nav className="flex flex-col gap-3 items-start">
+            <aside className = "w-48 bg-translucent shadow-lg text-textColor p-4 flex flex-col">
+              
+              <button className="text-xl text-left font-semibold mb-6 mt-12 hover:text-logoOrange"
+                onClick = {() => handleCategoryclick("")}>
+                Categories
+              </button>
+              
+              <nav className = "flex flex-col gap-3 items-start">
                 {Object.keys(linksByCategory).map((cat) => (
                   <button className="hover:text-logoOrange text-left" key={cat} onClick={() => handleCategoryclick(cat)}>{cat}</button>
                 ))}
               </nav>
+
             </aside>
 
             {/* Main Content */}
