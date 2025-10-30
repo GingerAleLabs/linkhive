@@ -37,7 +37,9 @@ function CategoriesSection() {
               //for each category, I print a card with the image of the first link and the name
               //assuming, by design, I don't have any empty categories
               <CategoryCard 
-                key={cat} category={cat} link={links[0]} onClick={() => handleCategoryclick(cat)} />
+                key={cat} category={cat} link={links[0]} 
+                onClick={() => handleCategoryclick(cat)}
+              />
               
             ))}
           </div>
@@ -66,7 +68,10 @@ function CategoriesSection() {
 
             {/* Main Content */}
             <main className="flex-1 p-6 ">
-              <CategorySection category={openCategory} links={linksByCategory[openCategory]} />
+                <CategorySection 
+                    category={openCategory} links={linksByCategory[openCategory]}
+                    onDelete={() => setOpenCategory("")} 
+                />
             </main>
           </div>
         ) 

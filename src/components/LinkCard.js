@@ -2,40 +2,85 @@ import { useState } from "react";
 import { TrashIcon } from "@heroicons/react/20/solid";
 import { PencilSquareIcon } from "@heroicons/react/20/solid";
 
-function LinkCard({ link }) {
+function LinkCard({ link, isOnlyChild, onDelete }) {
 
     //TODO
     const fallbackImage = "https://placehold.co/150"
     const [imgSrc, setImgSrc] = useState(link.thumbnail || fallbackImage);
 
+    const [isOverlayShown, setIsOverlayShown] = useState(false);
+
     //console.log(link);
     //console.log(imgSrc);
+    const handleTrashClick = () =>{
+        setIsOverlayShown(true);
+    }
+
+    const handleEditClick = () =>{
+        //TODO
+    }
 
     return (
-  <div className="hexagon relative w-72 h-72 m-2 shadow-lg overflow-hidden bg-neutralLight">
-    {link.thumbnail && (
-      <img
-        src={imgSrc}
-        alt={link.url}
-        className="w-full h-full object-cover"
-        onError={() => setImgSrc(fallbackImage)}
-      />
-    )}
 
-    <div className={`
-      group
-      h-1/3 hover:h-1/2
-      absolute bottom-0 bg-black bg-opacity-60 w-full 
-       text-white text-center p-3 text-sm`}>
-      <p className="line-clamp-2 group-hover:line-clamp-4 mb-3 min-h-10">
-        {link.notes}
-      </p>
-      <div className="h-6 opacity-0 group-hover:opacity-100 text-logoYellow flex gap-3 items-center justify-center">
-        <button><TrashIcon className="w-5 h-5 hover:text-logoOrange"/></button>
-        <button><PencilSquareIcon className="w-5 h-5 hover:text-logoOrange"/></button>
-      </div>
+        <div className={
+            `hexagon relative w-72 h-72 m-2 overflow-hidden bg-neutralLight cursor-pointer
+            transform transition duration-200 hover:scale-105 hover:brightness-110`}>
+        {
+            //link image as background
+            link.thumbnail && (
+            <img
+                src={imgSrc}
+                alt={link.url}
+                className="w-full h-full object-cover"
+                onError={() => setImgSrc(fallbackImage)}
+            />
+            )
+        }
+
+        {isOverlayShown && (
+            <div className={`
+                h-full w-full absolute bottom-0 bg-black bg-opacity-80  
+                text-white text-center text-md flex items-center justify-center`}>
+
+                    <div>
+                        <p className="p-3">
+                            { !isOnlyChild ?
+                                "You are about to delete this link.":
+                                "You are about to delete this link and its category."
+                            }
+                            <br/>Are you sure?
+                        </p>
+
+                        <div className="h-6 text-logoYellow flex gap-3 items-center justify-center">
+                            <button 
+                                onClick={onDelete}
+                                className="hover:text-logoOrange">Yes</button>
+                            <button 
+                                onClick={()=>{setIsOverlayShown(false)}}
+                                className="hover:text-logoOrange">Cancel</button>
+                        </div>
+                    </div>
+            </div>
+        )}
+
+        {!isOverlayShown && (
+            <div className={`
+                group  h-1/3 hover:h-1/2
+                absolute bottom-0 bg-black bg-opacity-60 w-full 
+                text-white text-center p-3 text-sm`}>
+
+                    <p className="line-clamp-2 group-hover:line-clamp-4 mb-3 min-h-10">
+                    {link.notes}
+                    </p>
+
+                    <div className="h-6 opacity-0 group-hover:opacity-100 text-logoYellow flex gap-3 items-center justify-center">
+                    <button><TrashIcon onClick={handleTrashClick} className="w-5 h-5 hover:text-logoOrange"/></button>
+                    <button><PencilSquareIcon onClick={handleEditClick} className="w-5 h-5 hover:text-logoOrange"/></button>
+                    </div>
+            </div>
+        )}
+
     </div>
-  </div>
 );
 
 }
