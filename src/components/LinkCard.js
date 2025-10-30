@@ -33,17 +33,19 @@ function LinkCard({ category, link, isOnlyChild }) {
     return (
 
         <div className={
-            `hexagon relative w-72 h-72 m-2 overflow-hidden bg-neutralLight cursor-pointer
+            `hexagon relative w-72 h-72 m-2 overflow-hidden bg-neutralLight
             transform transition duration-200 hover:scale-105 hover:brightness-110`}>
         {
             //link image as background
             link.thumbnail && (
-            <img
-                src={imgSrc}
-                alt={link.url}
-                className="w-full h-full object-cover"
-                onError={() => setImgSrc(fallbackImage)}
-            />
+                <a href={link.url} target="_blank" rel="noreferrer">
+                    <img
+                        src={imgSrc}
+                        alt={link.url}
+                        className="w-full h-full object-cover"
+                        onError={() => setImgSrc(fallbackImage)}
+                    />
+                </a>
             )
         }
 
