@@ -1,8 +1,12 @@
 import { useState } from "react";
+
+import { useDispatch} from "react-redux";
+import { removeLink } from "../redux/linksSlice";
+
 import { TrashIcon } from "@heroicons/react/20/solid";
 import { PencilSquareIcon } from "@heroicons/react/20/solid";
 
-function LinkCard({ link, isOnlyChild, onDelete }) {
+function LinkCard({ category, link, isOnlyChild }) {
 
     //TODO
     const fallbackImage = "https://placehold.co/150"
@@ -10,10 +14,16 @@ function LinkCard({ link, isOnlyChild, onDelete }) {
 
     const [isOverlayShown, setIsOverlayShown] = useState(false);
 
+    const dispatch = useDispatch();
+
     //console.log(link);
     //console.log(imgSrc);
     const handleTrashClick = () =>{
         setIsOverlayShown(true);
+    }
+
+    const handleDelete = () => {
+        dispatch(removeLink({ category: category, id: link.id }));
     }
 
     const handleEditClick = () =>{
@@ -53,7 +63,7 @@ function LinkCard({ link, isOnlyChild, onDelete }) {
 
                         <div className="h-6 text-logoYellow flex gap-3 items-center justify-center">
                             <button 
-                                onClick={onDelete}
+                                onClick={handleDelete}
                                 className="hover:text-logoOrange">Yes</button>
                             <button 
                                 onClick={()=>{setIsOverlayShown(false)}}
