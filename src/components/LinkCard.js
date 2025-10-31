@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { useState } from "react";
 
 import { useDispatch} from "react-redux";
 import { removeLink } from "../redux/linksSlice";
@@ -6,7 +6,7 @@ import { removeLink } from "../redux/linksSlice";
 import { TrashIcon } from "@heroicons/react/20/solid";
 import { PencilSquareIcon } from "@heroicons/react/20/solid";
 
-import { Dialog, DialogTitle, DialogPanel, Transition, TransitionChild } from "@headlessui/react";
+import Dialog from "./Dialog";
 
 import EditLink from "./EditLink";
 import { editLink } from "../redux/linksSlice";
@@ -101,56 +101,27 @@ function LinkCard({ category, link, isOnlyChild }) {
 
         {/* Edit dialog */}
         {isEditDialogOpen && (
-            <Transition appear show={isEditDialogOpen} as={Fragment}>
-                <Dialog as="div" className="relative z-50" onClose={() => setIsEditDialogOpen(false)}>
-                
-                    {/* Background overlay */}
-                    <TransitionChild as={Fragment}
-                        enter="ease-out duration-300" enterFrom="opacity-0" enterTo="opacity-100"
-                        leave="ease-in duration-200" leaveFrom="opacity-100" leaveTo="opacity-0"
-                    >
-                        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" />
-                    </TransitionChild>
-
-                    {/* Centered panel */}
-                    <div className="fixed inset-0 flex items-center justify-center p-4">
-                        <TransitionChild as={Fragment}
-                            enter="ease-out duration-300" enterFrom="opacity-0 scale-95 translate-y-4" enterTo="opacity-100 scale-100 translate-y-0"
-                            leave="ease-in duration-200" leaveFrom="opacity-100 scale-100 translate-y-0" leaveTo="opacity-0 scale-95 translate-y-4"
-                        >
-                            <DialogPanel
-                                className="w-full md:max-h-[80vh] md:h-auto md:w-auto
-                                bg-white rounded-2xl p-6  shadow-xl overflow-y-auto"
-                            >
-                                <DialogTitle className="text-xl font-semibold mb-4">
-                                    Edit link
-                                </DialogTitle>
-
-                                <EditLink
-                                    url={link.url}
-                                    thumb={link.thumbnail}
-                                    oldNotes={link.notes}
-                                    oldCategory={category}
-                                    onSave={(newNotes, newCategory)=>{
-                                        setIsEditDialogOpen(false);
-                                        //edit the model
-                                        dispatch( editLink({
-                                            id:link.id,
-                                            oldCategory: category,
-                                            newCategory: newCategory,
-                                            notes: newNotes
-                                        }))
-                                    }}
-                                    onCancel={()=> {
-                                        setIsEditDialogOpen(false);
-                                    }}
-                                />
-                                
-                            </DialogPanel>
-                        </TransitionChild>
-                    </div> {/*centered panel*/}
-                </Dialog>
-            </Transition>
+            <Dialog title="Edit link" onClose={() => setIsEditDialogOpen(false)}>
+                <EditLink
+                    url={link.url}
+                    thumb={link.thumbnail}
+                    oldNotes={link.notes}
+                    oldCategory={category}
+                    onSave={(newNotes, newCategory)=>{
+                        setIsEditDialogOpen(false);
+                        //edit the model
+                        dispatch( editLink({
+                            id:link.id,
+                            oldCategory: category,
+                            newCategory: newCategory,
+                            notes: newNotes
+                        }))
+                    }}
+                    onCancel={()=> {
+                        setIsEditDialogOpen(false);
+                    }}
+                />
+            </Dialog>
         )}
 
     </div>
