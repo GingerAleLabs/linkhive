@@ -11,11 +11,11 @@ import Dialog from "./Dialog";
 import EditLink from "./EditLink";
 import { editLink } from "../redux/linksSlice";
 
+import Placeholder from "../assets/img/placeholder.svg"
+
 function LinkCard({ category, link, isOnlyChild }) {
 
-    //TODO
-    const fallbackImage = "https://placehold.co/150"
-    const [imgSrc, setImgSrc] = useState(link.thumbnail || fallbackImage);
+    const [imgSrc, setImgSrc] = useState(link.thumbnail || Placeholder);
 
     const [isOverlayShown, setIsOverlayShown] = useState(false);
 
@@ -50,7 +50,7 @@ function LinkCard({ category, link, isOnlyChild }) {
                         src={imgSrc}
                         alt={link.url}
                         className="w-full h-full object-cover"
-                        onError={() => setImgSrc(fallbackImage)}
+                        onError={() => setImgSrc(Placeholder)}
                     />
                 </a>
             )

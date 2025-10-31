@@ -25,7 +25,7 @@ function AddLink() {
     /*
         UI can be in the following states:
         - start: displays input for a link
-        - retrievingLink: displays a placeholder, the system processes the link
+        - retrievingLink: displays a loader, the system processes the link
             - if the link is functioning, we move on to addingLink
             - if the link is broken, we display an error and go back to start
         - addingLink: the system has retrieve the data from the link and lets the user add a note + category

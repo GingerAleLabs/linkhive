@@ -6,6 +6,8 @@ import {deleteCategory, renameCategory} from "../redux/linksSlice"
 import { TrashIcon } from "@heroicons/react/20/solid";
 import { PencilSquareIcon } from "@heroicons/react/20/solid";
 
+import Placeholder from "../assets/img/placeholder.svg"
+
 import Dialog from "./Dialog";
 import EditCategory from "./EditCategory";
 
@@ -16,9 +18,7 @@ import EditCategory from "./EditCategory";
 */
 function CategoryCard({category, link, onClick}) {
 
-    //TODO
-    const fallbackImage = "https://placehold.co/150"
-    const [imgSrc, setImgSrc] = useState((link !== undefined &&  link.thumbnail) || fallbackImage);
+    const [imgSrc, setImgSrc] = useState((link !== undefined &&  link.thumbnail) || Placeholder);
 
     const [isOverlayShown, setIsOverlayShown] = useState(false);
   
@@ -54,7 +54,7 @@ function CategoryCard({category, link, onClick}) {
                     src={imgSrc}
                     alt={link !== undefined && link.url}
                     className="w-full h-full object-cover"
-                    onError={() => setImgSrc(fallbackImage)}
+                    onError={() => setImgSrc(Placeholder)}
                 />
             )}
 
