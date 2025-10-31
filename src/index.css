@@ -32,3 +32,11 @@ input {
 .slow-spin {
   animation: slow-spin 5s linear infinite;
 }
+
+.field-error{
+  @apply text-red-500
+}
+
+button:disabled{
+  @apply bg-gray-400;
+}

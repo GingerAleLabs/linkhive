@@ -70,10 +70,29 @@ const linksSlice = createSlice({
                 // Add the link to the new category
                 state.linksByCategory[newCategory].unshift(link);
             }
+        },
+
+        // Delete an entire category and all of its links
+        deleteCategory: (state, action) => {
+            const { category } = action.payload;
+            if (state.linksByCategory[category]) {
+                delete state.linksByCategory[category];
+            }
+        },
+
+        // Rename a category (move all links to the new category name)
+        renameCategory: (state, action) => {
+            const { oldCategory, newCategory } = action.payload;
+
+            if (!state.linksByCategory[oldCategory]) return; //olCategory should not exist without links
+
+            // Move links under the new category name
+            state.linksByCategory[newCategory] = state.linksByCategory[oldCategory];
+            delete state.linksByCategory[oldCategory];
         }
 
-  },
+  }
 });
 
-export const { addLink, removeLink, editLink } = linksSlice.actions;
+export const { addLink, removeLink, editLink, deleteCategory, renameCategory } = linksSlice.actions;
 export default linksSlice.reducer;

@@ -93,8 +93,8 @@ function LinkCard({ category, link, isOnlyChild }) {
                     </p>
 
                     <div className="h-6 opacity-0 group-hover:opacity-100 text-logoYellow flex gap-3 items-center justify-center">
-                    <button><TrashIcon onClick={handleTrashClick} className="w-5 h-5 hover:text-logoOrange"/></button>
-                    <button><PencilSquareIcon onClick={handleEditClick} className="w-5 h-5 hover:text-logoOrange"/></button>
+                        <button onClick={handleTrashClick} ><TrashIcon className="w-5 h-5 hover:text-logoOrange"/></button>
+                        <button onClick={handleEditClick} ><PencilSquareIcon className="w-5 h-5 hover:text-logoOrange"/></button>
                     </div>
             </div>
         )}
