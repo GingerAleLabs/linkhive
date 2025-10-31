@@ -41,7 +41,7 @@ export default function CategorySelect({ selectedCategory, onSelect }) {
   const shouldShowDropdown =
     isOpen && (categories.length > 0 || query.trim() !== "");
 
-  // 🧠 Determine if user can add a *new* category
+  // Determine if user can add a *new* category
   const canAddCategory =
     query.trim() !== "" &&
     !categories.some(
