@@ -7,9 +7,7 @@ import LinkCard from "./LinkCard"
 
 export default function CategorySection({ category, links }) {
     const [showAll, setShowAll] = useState(false);
-    const previewCount = 3; // show 3 cards initially
-
-    const dispatch = useDispatch();
+    const previewCount = 6; // show 6 cards initially
 
     if (links === undefined) links = [];
     const displayedLinks = showAll ? links : links.slice(0, previewCount);    
@@ -20,7 +18,7 @@ export default function CategorySection({ category, links }) {
 
             <div className="p-2 flex flex-wrap gap-4 justify-center">
                 {displayedLinks.map((link) => (
-                    <LinkCard key={link.id} link={link} category={category} isOnlyChild={links.length==1}/>
+                    <LinkCard key={link.id} link={link} category={category} isOnlyChild={links.length===1}/>
                 ))}
             </div>
 

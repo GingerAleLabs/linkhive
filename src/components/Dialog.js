@@ -1,5 +1,5 @@
 import { Dialog as HeadlessDialog, DialogTitle, DialogPanel, Transition, TransitionChild } from "@headlessui/react";
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 
 export default function Dialog({title, children, onClose}){
     return (

@@ -32,7 +32,7 @@ const linksSlice = createSlice({
             }
 
             //if there are no links left, I'll delete the whole category
-            if(state.linksByCategory[category].length == 0){
+            if(state.linksByCategory[category].length === 0){
                 delete state.linksByCategory[category];
             }
         },

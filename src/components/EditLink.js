@@ -13,7 +13,8 @@ function EditLink({url, thumb, oldCategory="", oldNotes="", onSave, onCancel}){
             textAreaRef.current.focus();
             textAreaRef.current.select(); // selects all text
         }
-    }, []);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []); /* I only want this to run on mount */
 
     const handleNoteChange = (e) =>{
         setNote(e.target.value)
@@ -32,7 +33,7 @@ function EditLink({url, thumb, oldCategory="", oldNotes="", onSave, onCancel}){
     //Form handling ---------------------------------
     const getIsFormValid = () => {
         const isValid =
-        note != "" & category != "";
+        note !== "" & category !== "";
         //console.log(isValid ? "Form is valid" : "form is not valid");
         return isValid;
     };
@@ -67,7 +68,7 @@ function EditLink({url, thumb, oldCategory="", oldNotes="", onSave, onCancel}){
                         <div className="flex flex-col justify-center flex-grow">
 
                             <a 
-                                target="_blank" href={normalizeUrl(url)} 
+                                target="_blank" rel="noreferrer" href={normalizeUrl(url)} 
                                 className="mb-2 hover:text-logoOrange text-textColor text-md lg:text-lg line-clamp-1 ">
                                 {url}
                             </a>

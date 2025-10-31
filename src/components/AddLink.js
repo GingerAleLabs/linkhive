@@ -4,7 +4,7 @@ import AddLinkStateStart from "./AddLinkStateStart";
 import AddLinkStateAddingLink from "./AddLinkStateAddingLink";
 
 import { useDispatch, useSelector } from "react-redux";
-import { addLink, removeLink } from "../redux/linksSlice";
+import { addLink } from "../redux/linksSlice";
 import { createLink } from "../model/linkCrud";
 import AddLinkStateRetrievingLink from "./AddLinkStateRetrievingLink";
 
@@ -13,7 +13,6 @@ import { setOpenCategory } from "../redux/uiSlice";
 function AddLink() {
 
     //redux => global state
-    const linksByCategory = useSelector((state) => state.links.linksByCategory);
     const dispatch = useDispatch();
 
     //refs to the variables that will be valorized step by step
