@@ -56,20 +56,20 @@ function EditLink({url, thumb, oldCategory="", oldNotes="", onSave, onCancel}){
             
             <div className="p-4 rounded-xl shadow flex flex-col gap-4 bg-translucentOpaque w-full md:max-w-2xl mt-3">
                 <form onSubmit={handleSubmit} >
-                    <div className="flex gap-4 items-center p-3">
+                    <div className="flex flex-col items-center md:flex-row md:items-center gap-4 p-3">
 
-                        <div className="w-44 h-44 overflow-hidden rounded bg-white flex-shrink-0">
+                        <div className="w-full h-full md:w-44 md:h-44 overflow-hidden rounded bg-white flex-shrink-0">
                             <img 
                                 src={thumb} alt={url}
                                 className="w-full h-full object-cover" 
                             />
                         </div>
 
-                        <div className="flex flex-col justify-center flex-grow">
+                        <div className="flex flex-col w-full md:flex-grow gap-2 justify-center">
 
                             <a 
                                 target="_blank" rel="noreferrer" href={normalizeUrl(url)} 
-                                className="mb-2 hover:text-logoOrange text-textColor text-md lg:text-lg line-clamp-1 ">
+                                className="text-md md:text-lg line-clamp-1 ">
                                 {url}
                             </a>
                             
@@ -78,8 +78,9 @@ function EditLink({url, thumb, oldCategory="", oldNotes="", onSave, onCancel}){
                                 value={note}
                                 onChange={handleNoteChange}
                                 rows={3}
-                                className="w-full p-2 mb-2 border rounded text-textColor"
+                                className="w-full p-2 border rounded text-textColor"
                             />
+
                             <CategorySelect selectedCategory={category} onSelect={onSelect} />
                         </div>
                     </div>

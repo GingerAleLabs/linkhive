@@ -11,6 +11,8 @@ module.exports = {
         neutralLight:'#FFEFCA',
         neutralDark:'#b4aa99',
         textColor:"#131313",
+        linkColor:"#FF5500",
+        hoveredLinkColor:'#FF2200',
         translucent:'#FFEFCA44',
         translucentOpaque:'#FFEFCAbb',
       },
