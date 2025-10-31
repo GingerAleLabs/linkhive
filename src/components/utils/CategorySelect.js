@@ -37,11 +37,16 @@ export default function CategorySelect({ selectedCategory, onSelect }) {
     };
   }, []);
 
-  // 🧠 Dropdown should appear only if:
-  // - There are categories to show, OR
-  // - The user has typed something (so we can show "Add xyz")
+  // Dropdown appears if there are categories OR user typed something
   const shouldShowDropdown =
     isOpen && (categories.length > 0 || query.trim() !== "");
+
+  // 🧠 Determine if user can add a *new* category
+  const canAddCategory =
+    query.trim() !== "" &&
+    !categories.some(
+      (cat) => cat.toLowerCase() === query.trim().toLowerCase()
+    );
 
   return (
     <div ref={containerRef} className="relative w-full">
@@ -84,29 +89,29 @@ export default function CategorySelect({ selectedCategory, onSelect }) {
               className="absolute mt-1 max-h-60 w-full overflow-auto rounded-md bg-white py-1 text-base 
                          shadow-lg ring-1 ring-black/5 focus:outline-none sm:text-sm"
             >
-              {/* Case 1: user typed something but no match => show Add option */}
-              {filteredCategories.length === 0 && query.trim() !== "" ? (
+              {/* Show all matching categories first */}
+              {filteredCategories.map((cat) => (
+                <ComboboxOption
+                  key={cat}
+                  value={cat}
+                  className={({ active, selected }) =>
+                    `relative cursor-default select-none py-2 pl-10 pr-4 ${
+                      active ? "bg-logoOrange text-white" : "text-textColor"
+                    } ${selected ? "font-semibold" : ""}`
+                  }
+                >
+                  {cat}
+                </ComboboxOption>
+              ))}
+
+              {/* Then show Add option if it's not an exact match */}
+              {canAddCategory && (
                 <ComboboxOption
                   value={query}
                   className="relative cursor-default select-none py-2 pl-10 pr-4 text-gray-700"
                 >
-                  Add “{query}”
+                  Add “{query.trim()}”
                 </ComboboxOption>
-              ) : (
-                /* Case 2: show available categories (filtered or full list) */
-                filteredCategories.map((cat) => (
-                  <ComboboxOption
-                    key={cat}
-                    value={cat}
-                    className={({ active, selected }) =>
-                      `relative cursor-default select-none py-2 pl-10 pr-4 ${
-                        active ? "bg-logoOrange text-white" : "text-textColor"
-                      } ${selected ? "font-semibold" : ""}`
-                    }
-                  >
-                    {cat}
-                  </ComboboxOption>
-                ))
               )}
             </ComboboxOptions>
           )}
