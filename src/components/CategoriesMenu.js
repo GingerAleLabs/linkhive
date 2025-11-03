@@ -9,24 +9,6 @@ export default function CategoriesMenu({handleCategoryclick, linksByCategory}) {
     const [canScrollLeft, setCanScrollLeft] = useState(false);
     const [canScrollRight, setCanScrollRight] = useState(false);
 
-  const items = [
-        {id:1, label:"element1"},
-        {id:2, label:"element2"},
-        {id:3, label:"element3"},
-        {id:1, label:"element1"},
-        {id:2, label:"element2"},
-        {id:3, label:"element3"},
-        {id:1, label:"element1"},
-        {id:2, label:"element2"},
-        {id:3, label:"element3"},
-        {id:1, label:"element1"},
-        {id:2, label:"element2"},
-        {id:3, label:"element3"},
-        {id:1, label:"element1"},
-        {id:2, label:"element2"},
-        {id:3, label:"element3"},
-    ]
-
     const checkScroll = () => {
         const el = scrollRef.current;
         if (!el) return;
@@ -66,7 +48,7 @@ export default function CategoriesMenu({handleCategoryclick, linksByCategory}) {
 
             <div
                 ref={scrollRef}
-                className="flex overflow-x-auto space-x-2 no-scrollbar mx-12"
+                className="flex overflow-x-auto space-x-2 no-scrollbar mx-4 md:mx-12"
                 style={{
                     scrollbarWidth: "none", // Firefox
                     msOverflowStyle: "none", // IE 10+

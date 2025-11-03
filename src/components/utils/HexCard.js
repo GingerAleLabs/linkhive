@@ -1,0 +1,130 @@
+import { useState } from "react";
+
+import useCanHover from "./useCanHover"
+
+import { TrashIcon } from "@heroicons/react/20/solid";
+import { PencilSquareIcon } from "@heroicons/react/20/solid";
+import { EyeIcon } from "@heroicons/react/20/solid";
+
+import Placeholder from "../../assets/img/placeholder.svg"
+
+import Dialog from "./Dialog";
+
+/*
+  This component shows a hexagon card
+  Each card has:
+    - a description text
+    - a background image (url)
+    - an onClick handler
+  Each card can also be edited/deleted and shows those controls 
+  in a different way dependingly on the current ability of the device to hover.
+  Hence, the hexagon card also receives: 
+    - a delete message
+    - an onDelete handler
+    - a component to be shown as edit dialog
+*/
+export default function HexagonCard({
+        text, bgImage, 
+        onClick,
+        deleteMessage, onDelete,
+        editTitle, editComponent 
+    }) {
+
+    //background
+    const [imgSrc, setImgSrc] = useState( bgImage || Placeholder);
+
+    // delete ------------------------------------------------------------------------
+    const [isDeleteOverlayShown, setIsDeleteOverlayShown] = useState(false);
+
+    const handleTrashClick = (e) =>{
+        e.stopPropagation();
+        e.preventDefault();
+        setIsDeleteOverlayShown(true);
+    }
+
+    // /delete -----------------------------------------------------------------------
+  
+    // edit --------------------------------------------------------------------------
+    const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
+
+    const handleEditClick = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        setIsEditDialogOpen(true);
+    }
+
+    // edit --------------------------------------------------------------------------
+
+    // does the device currently support hovering?
+    const canHover = useCanHover();
+
+    return (
+        <div 
+          className={
+            `hexagon relative w-40 md:w-72 h-40 md:h-72 m-2 overflow-hidden bg-neutralLight cursor-pointer
+            transform transition duration-200 hover:scale-105 hover:brightness-110`}
+          onClick= { (e) => {if(canHover) onClick(e)}} //TODO what if they can't?
+        >
+            {imgSrc && (
+                <img
+                    src={imgSrc}
+                    alt={text}
+                    className="w-full h-full object-cover"
+                    onError={() => setImgSrc(Placeholder)}
+                />
+            )}
+
+            {isDeleteOverlayShown && (
+            <div className={`
+                h-full w-full absolute bottom-0 bg-black bg-opacity-80  
+                text-white text-center text-md flex items-center justify-center`}>
+
+                    <div>
+                        <p className="p-3">
+                            {deleteMessage}
+                            <br/>Are you sure?
+                        </p>
+
+                        <div className="h-6 text-logoYellow flex gap-3 items-center justify-center">
+                            <button 
+                                onClick={(e) => { e.stopPropagation(); onDelete(); }}
+                                className="hover:text-logoOrange">Yes</button>
+                            <button 
+                                onClick={(e) => { e.stopPropagation(); setIsDeleteOverlayShown(false); }}
+                                className="hover:text-logoOrange">Cancel</button>
+                        </div>
+                    </div>
+            </div>
+        )}
+
+        {!isDeleteOverlayShown && (
+            <div className={`
+                group h-1/2 md:h-1/3 hover:h-2/3 hover:md:h-1/2
+                absolute bottom-0 bg-black bg-opacity-60 w-full 
+                text-white text-center p-3`}>
+
+                    <p className="text-md md:text-xl mb-1 md:mb-6 line-clamp-3"> {text} </p>
+
+                    <div className="h-6 opacity-100 md:opacity-0 group-hover:opacity-100 text-logoYellow flex gap-3 items-center justify-center">
+                        <button onClick={handleEditClick} ><PencilSquareIcon className="w-6 h-6 hover:text-logoOrange"/></button>
+                        {(!canHover &&
+                            <button onClick={onClick} ><EyeIcon className="w-6 h-6 hover:text-logoOrange"/></button>
+                        )}
+                        <button onClick={handleTrashClick} ><TrashIcon className="w-6 h-6 hover:text-logoOrange"/></button> 
+                    </div>
+            </div>
+        )}
+
+        {/* Edit dialog */}
+        {/* TODO onCancel={()=> {
+                {editComponent}
+                setIsEditDialogOpen(false);
+            }}*/}
+        {isEditDialogOpen && (
+            <Dialog title={editTitle} onClose={() => setIsEditDialogOpen(false)}>
+                
+            </Dialog>
+        )}
+        </div>
+    );
+}
