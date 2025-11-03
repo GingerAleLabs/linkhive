@@ -30,7 +30,7 @@ export default function AddLinkStateRetrievingLink({url, linkRetrievalComplete, 
         return (
             <div className="bg-translucentOpaque w-full md:max-w-2xl mt-3 rounded-xl p-10 flex-col justify-items-center">
                 <img src={logo} alt="" className="slow-spin w-36 h-36 mb-8"/>
-                <p className="text-textColor text-lg md:text-xl">Hang in there, we're loading your link...</p>
+                <p className="text-textColor text-lg md:text-xl text-center">Hang in there, we're loading your link...</p>
             </div>
         );
     }

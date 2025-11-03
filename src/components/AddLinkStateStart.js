@@ -46,6 +46,8 @@ function AddLinkStateStart({urlInputComplete}){
                 <div className="flex-1 min-w-0">
                     <input
                         type="text"
+                        autoCapitalize="none" 
+                        spellCheck="false"
                         placeholder="Paste or type a link here..."
                         value={url.value}
                         onChange={handleUrlChange}

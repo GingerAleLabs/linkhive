@@ -71,16 +71,16 @@ function AddLink() {
         STATE ADDING_LINK
 
     */
-    const metaInputComplete = (inputNote, inputCategory) => {
-        notes.current = inputNote;
-        category.current = inputCategory;
+    const metaInputComplete = ({newNotes, newCategory}) => {
+        notes.current = newNotes;
+        category.current = newCategory;
         
         const newLink = createLink(url.current, notes.current, thumbnail.current);
-        dispatch(addLink({ category: inputCategory, link: newLink }));
+        dispatch(addLink({ category: newCategory, link: newLink }));
 
         setUiState('start'); //user can add an other link if they want
         
-        dispatch(setOpenCategory(inputCategory));
+        dispatch(setOpenCategory(newCategory));
     }
 
     var stateComponent = '';

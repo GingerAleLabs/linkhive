@@ -31,7 +31,7 @@ function EditCategory({oldCategory, onSave, onCancel}){
     //Form handling ---------------------------------
     const getIsFormValid = () => {
         const valid = !isNewCategoryEmpty() && !categoryAlreadyExists();
-        console.log("is form valid? "+valid);
+        //console.log("is form valid? "+valid);
         return valid;
     };
 
@@ -42,7 +42,7 @@ function EditCategory({oldCategory, onSave, onCancel}){
         }
         else{
             try{
-                console.log("Saving new cat name: "+category)
+                //console.log("Saving new cat name: "+category)
                 onSave({'newCategory':category})
             }
             catch (exc){

@@ -60,10 +60,15 @@ export default function HexagonCard({
 
     // /edit --------------------------------------------------------------------------
 
-    // does the device currently support hovering?
-    const canHover = primaryInput === "mouse" || primaryInput === "hybrid";
+    // does the device support hovering?
+    const canHover = deviceType !== 'touchOnly'
+    /*
+    console.log("primary input "+primaryInput)
+    console.log("device type "+deviceType)
+    console.log("supports mouse events "+supportsPointerEvents)
     console.log("can hover "+canHover);
-
+    */
+   
     // descr overlay ------------------------------------------------------------
     const lineClamp = "line-clamp-"+overlayLinesClosed;
 

@@ -25,56 +25,62 @@ function CategoriesSection() {
 
     if (!linksByCategory || Object.keys(linksByCategory).length === 0) {
         return (
-        <div className="p-10 bg-logoYellow text-textColor">
-            <h2 className="font-handwriting text-4xl md:text-6xl mb-2 mt-5">Your links</h2>
-            <p>Add your first link!</p>
+        <div className="p-10 text-center bg-gradient-to-br from-logoYellow to-logoOrange text-white pt-10 min-h-96">
+            <div className="flex flex-row gap-6 justify-center">
+                <div className="hexagon bg-gradient-to-br from-neutralDark to-neutralLight w-24 md:w-72 h-24 md:h-72"/>
+                <div className="hexagon bg-gradient-to-br from-neutralDark to-neutralLight w-24 md:w-72 h-24 md:h-72"/>
+                <div className="hexagon bg-gradient-to-br from-neutralDark to-neutralLight w-24 md:w-72 h-24 md:h-72"/>
+            </div>
+            <h2 className="font-handwriting text-3xl md:text-5xl mb-2 mt-5">Once you add a link, you'll find it here!</h2>
         </div>
         );
     }
 
     return (
             
-        <div className="bg-gradient-to-br from-logoYellow to-logoOrange text-white pt-10">
+        <div className="bg-gradient-to-br from-logoYellow to-logoOrange text-white pt-4 md:pt-8">
 
             <CategoriesMenu linksByCategory={linksByCategory} handleCategoryclick={handleCategoryclick}/>
 
-            {
-                //if I'm not showing a specific category, I'll display all the available categories
-                openCategory === "" && ( 
-                    <div className="py-20 px-6">
-                        
-                        <div className="flex flex-wrap gap-4  justify-center">
+            <div className="p-4 md:p-10">
 
-                            {Object.entries(linksByCategory).map(([cat, links]) => (
+                {
+                    //if I'm not showing a specific category, I'll display all the available categories
+                    openCategory === "" && ( 
 
-                                //for each category, I print a card with the image of the first link and the name
-                                //assuming, by design, I don't have any empty categories
-                                <CategoryCard 
-                                    key={cat} category={cat} link={links[0]} 
-                                    onClick={() => handleCategoryclick(cat)}
-                                />
+                        <div className="py-8 md:py-16">
+
+                            <h2 className="font-handwriting text-4xl md:text-6xl ml-4 md:ml-8 mb-2 md:mb-4">All categories</h2>
+                            <hr className="mb-8 md:mb-16"/>
                             
-                            ))}
+                            <div className="flex flex-wrap gap-2 md:gap-4">
+
+                                {Object.entries(linksByCategory).map(([cat, links]) => (
+
+                                    //for each category, I print a card with the image of the first link and the name
+                                    //assuming, by design, I don't have any empty categories
+                                    <CategoryCard 
+                                        key={cat} category={cat} link={links[0]} 
+                                        onClick={() => handleCategoryclick(cat)}
+                                    />
+                                
+                                ))}
+                            </div>
                         </div>
-                    </div>
-                )
-            }
-            
-            {
-                //Otherwise I print out the specific section
-                openCategory !== "" && (
-                <div className = "flex">
-
-                    {/* Main Content */}
-                    <main className="flex-1 p-6 ">
-                        <CategorySection 
-                            category={openCategory} links={linksByCategory[openCategory]}
-                        />
-                    </main>
-                </div>
-                ) 
-            }
-
+                    )
+                }
+                
+                {
+                    //Otherwise I print out the specific section
+                    openCategory !== "" && (
+                        <div className = "flex-1">
+                            <CategorySection 
+                                category={openCategory} links={linksByCategory[openCategory]}
+                            />
+                        </div>
+                    ) 
+                }
+            </div> 
         </div>
     );
 }
