@@ -30,14 +30,14 @@ export default function AddLinkStateRetrievingLink({url, linkRetrievalComplete, 
         return (
             <div className="bg-translucentOpaque w-full md:max-w-2xl mt-3 rounded-xl p-10 flex-col justify-items-center">
                 <img src={logo} alt="" className="slow-spin w-36 h-36 mb-8"/>
-                <p className="text-textColor bold text-2xl">Hang in there, we're loading your link...</p>
+                <p className="text-textColor text-lg md:text-xl">Hang in there, we're loading your link...</p>
             </div>
         );
     }
     else{
         return (
             <div className="bg-translucentOpaque w-full md:max-w-2xl mt-3 rounded-xl p-10 flex-col ">
-                <p className="text-textColor bold text-xl">
+                <p className="text-textColor bold text-lg md:text-xl">
                     There was a problem loading your link:<br/>
                     <a target="_blank" rel="noreferrer" href={normalizedUrl} className="text-logoOrange">{url}</a>
                     <br/><br/>
