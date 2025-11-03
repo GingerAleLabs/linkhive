@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { React, useState } from "react";
 
 import useCanHover from "./useCanHover"
 
@@ -21,13 +21,16 @@ import Dialog from "./Dialog";
   Hence, the hexagon card also receives: 
     - a delete message
     - an onDelete handler
-    - a component to be shown as edit dialog
+    - a component to be shown as edit dialog, its title and its props
+  It also takes as param the number of lines to show when the overlay is closed  
 */
 export default function HexagonCard({
         text, bgImage, 
         onClick,
         deleteMessage, onDelete,
-        editTitle, editComponent 
+        editTitle, editComponent: EditComponent, editProps,
+        className,
+        overlayLinesClosed
     }) {
 
     //background
@@ -53,16 +56,24 @@ export default function HexagonCard({
         setIsEditDialogOpen(true);
     }
 
-    // edit --------------------------------------------------------------------------
+    // /edit --------------------------------------------------------------------------
 
     // does the device currently support hovering?
     const canHover = useCanHover();
 
+    // descr overlay ------------------------------------------------------------
+    const lineClamp = "line-clamp-"+overlayLinesClosed;
+
+
+    // /descr overlay ------------------------------------------------------------
+
     return (
         <div 
           className={
-            `hexagon relative w-40 md:w-72 h-40 md:h-72 m-2 overflow-hidden bg-neutralLight cursor-pointer
-            transform transition duration-200 hover:scale-105 hover:brightness-110`}
+            `hexagon relative w-40 md:w-72 h-40 md:h-72 m-2 
+            overflow-hidden bg-neutralLight cursor-pointer
+            transform transition duration-200 hover:scale-105 hover:brightness-110 
+            ${className}`}
           onClick= { (e) => {if(canHover) onClick(e)}} //TODO what if they can't?
         >
             {imgSrc && (
@@ -103,7 +114,7 @@ export default function HexagonCard({
                 absolute bottom-0 bg-black bg-opacity-60 w-full 
                 text-white text-center p-3`}>
 
-                    <p className="text-md md:text-xl mb-1 md:mb-6 line-clamp-3"> {text} </p>
+                    <p className={`mb-1 md:mb-6 ${lineClamp}`}> {text} </p>
 
                     <div className="h-6 opacity-100 md:opacity-0 group-hover:opacity-100 text-logoYellow flex gap-3 items-center justify-center">
                         <button onClick={handleEditClick} ><PencilSquareIcon className="w-6 h-6 hover:text-logoOrange"/></button>
@@ -116,12 +127,20 @@ export default function HexagonCard({
         )}
 
         {/* Edit dialog */}
-        {/* TODO onCancel={()=> {
-                {editComponent}
-                setIsEditDialogOpen(false);
-            }}*/}
         {isEditDialogOpen && (
             <Dialog title={editTitle} onClose={() => setIsEditDialogOpen(false)}>
+                <EditComponent
+                    {...editProps}
+
+                    onSave = {(props) => {
+                        editProps.onSave(props);
+                        setIsEditDialogOpen(false);
+                    }}
+
+                    onCancel= {() => {
+                        setIsEditDialogOpen(false);
+                    }}
+                />
                 
             </Dialog>
         )}

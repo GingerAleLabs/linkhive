@@ -13,7 +13,7 @@ function LinkCard({ category, link, isOnlyChild }) {
 
     const onClick = () => {
         const url = normalizeUrl(link.url);
-        alert ("follow "+url);
+        window.open(url, "_blank", "noopener,noreferrer");
     }
 
     const deleteMessage = !isOnlyChild ?
@@ -23,14 +23,13 @@ function LinkCard({ category, link, isOnlyChild }) {
         dispatch(removeLink({ category: category, id: link.id }));
     }
 
-    const editComponent = (
-         <EditLink
-            url={link.url}
-            thumb={link.thumbnail}
-            oldNotes={link.notes}
-            oldCategory={category}
+    const editProps = {
+            url: link.url,
+            thumb: link.thumbnail,
+            oldNotes: link.notes,
+            oldCategory: category,
 
-            onSave={(newNotes, newCategory)=>{
+            onSave: ({newNotes, newCategory})=>{
                 //edit the model
                 dispatch( editLink({
                     id:link.id,
@@ -38,9 +37,8 @@ function LinkCard({ category, link, isOnlyChild }) {
                     newCategory: newCategory,
                     notes: newNotes
                 }))
-            }}
-        />
-    );
+            }
+        };
   
     return (
         <HexagonCard
@@ -50,7 +48,11 @@ function LinkCard({ category, link, isOnlyChild }) {
             deleteMessage={deleteMessage}
             onDelete={handleDelete}
             editTitle = {"Edit link"}
-            editComponent={editComponent}
+            editComponent={EditLink}
+            editProps={editProps}
+
+            className="text-xs md:text-sm"
+            overlayLinesClosed={2}
         />
     )
 

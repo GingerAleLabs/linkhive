@@ -11,11 +11,11 @@ function CategoriesSection() {
 
     //console.log(linksByCategory)
     
-    const openCategory = useSelector((state) => state.ui.openCategory);
+    let openCategory = useSelector((state) => state.ui.openCategory);
     //if that catgory no longer exists, maybe because it was deleted,
     //I'll just open the categories page
     if(linksByCategory[openCategory] === undefined){
-        dispatch(setOpenCategory(''));
+        openCategory = '';
     }
 
     const handleCategoryclick = (cat) => {

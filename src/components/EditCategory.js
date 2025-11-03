@@ -43,7 +43,7 @@ function EditCategory({oldCategory, onSave, onCancel}){
         else{
             try{
                 console.log("Saving new cat name: "+category)
-                onSave(category)
+                onSave({'newCategory':category})
             }
             catch (exc){
                 console.log(exc);

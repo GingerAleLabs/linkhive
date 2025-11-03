@@ -40,7 +40,7 @@ function EditLink({url, thumb, oldCategory="", oldNotes="", onSave, onCancel}){
 
     const handleSubmit = (e) => {
         try{
-            onSave(note, category)
+            onSave({'newNotes':note, 'newCategory':category})
         }
         catch (exc){
             console.log(exc);

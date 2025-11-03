@@ -17,18 +17,16 @@ function CategoryCard({category, link, onClick}) {
         dispatch(deleteCategory({ category: category} ));
     }
 
-    const editComponent = (
-        <EditCategory
-            oldCategory={category}
-            onSave={(newCategory)=>{
+    const editProps = {
+            oldCategory: category,
+            onSave: ({newCategory})=>{
                 //edit the model
                 dispatch( renameCategory({
                     oldCategory: category,
                     newCategory: newCategory
                 }))
-            }}
-        />
-    );
+            }
+        };
   
     return (
         <HexagonCard
@@ -38,7 +36,11 @@ function CategoryCard({category, link, onClick}) {
             deleteMessage="You are about to delete this category and all of its links."
             onDelete={handleDelete}
             editTitle = {"Edit category " + category}
-            editComponent={editComponent}
+            editComponent={EditCategory}
+            editProps = {editProps}
+
+            className="text-md md:text-xl"
+            overlayLinesClosed={1}
         />
     )
 }
