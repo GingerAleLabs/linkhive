@@ -1,6 +1,6 @@
 import { React, useState } from "react";
 
-import useCanHover from "./useCanHover"
+import { primaryInput, deviceType, supportsPointerEvents } from "detect-it";
 
 import { TrashIcon } from "@heroicons/react/20/solid";
 import { PencilSquareIcon } from "@heroicons/react/20/solid";
@@ -15,7 +15,9 @@ import Dialog from "./Dialog";
   Each card has:
     - a description text
     - a background image (url)
-    - an onClick handler
+    - an onClick handler:
+        - on devices with hover capabilities, the onClick is triggered when the user clicks the card
+        - on othe devices, clicking the card shows the controls and the eye button triggers this onClick
   Each card can also be edited/deleted and shows those controls 
   in a different way dependingly on the current ability of the device to hover.
   Hence, the hexagon card also receives: 
@@ -59,12 +61,16 @@ export default function HexagonCard({
     // /edit --------------------------------------------------------------------------
 
     // does the device currently support hovering?
-    const canHover = useCanHover();
+    const canHover = primaryInput === "mouse" || primaryInput === "hybrid";
+    console.log("can hover "+canHover);
 
     // descr overlay ------------------------------------------------------------
     const lineClamp = "line-clamp-"+overlayLinesClosed;
 
-
+    //this is a fallback for devices without hovering.
+    //if the user taps the card, if the overlay is not shown the onClick trigger won't be fired
+    //instead, the overlay wil be shown. From there, 
+    const [areControlsShown, setAreControlsShown] = useState(false);
     // /descr overlay ------------------------------------------------------------
 
     return (
@@ -74,7 +80,10 @@ export default function HexagonCard({
             overflow-hidden bg-neutralLight cursor-pointer
             transform transition duration-200 hover:scale-105 hover:brightness-110 
             ${className}`}
-          onClick= { (e) => {if(canHover) onClick(e)}} //TODO what if they can't?
+            onClick= { (e) => {
+                if(canHover) onClick(e);
+                else setAreControlsShown(!areControlsShown)
+            }}
         >
             {imgSrc && (
                 <img
@@ -88,7 +97,7 @@ export default function HexagonCard({
             {isDeleteOverlayShown && (
             <div className={`
                 h-full w-full absolute bottom-0 bg-black bg-opacity-80  
-                text-white text-center text-md flex items-center justify-center`}>
+                text-white text-center text-sm md:text-md flex items-center justify-center`}>
 
                     <div>
                         <p className="p-3">
@@ -109,20 +118,23 @@ export default function HexagonCard({
         )}
 
         {!isDeleteOverlayShown && (
-            <div className={`
-                group h-1/2 md:h-1/3 hover:h-2/3 hover:md:h-1/2
+            <div className={`group 
+                ${canHover || !areControlsShown ? "h-1/2 md:h-1/3" : "h-2/3 md:h-1/2" } 
+                ${canHover && "hover:h-2/3 hover:md:h-1/2"}
                 absolute bottom-0 bg-black bg-opacity-60 w-full 
                 text-white text-center p-3`}>
 
-                    <p className={`mb-1 md:mb-6 ${lineClamp}`}> {text} </p>
+                    <p className={`mb-3 md:mb-6 ${lineClamp}`}> {text} </p>
 
-                    <div className="h-6 opacity-100 md:opacity-0 group-hover:opacity-100 text-logoYellow flex gap-3 items-center justify-center">
-                        <button onClick={handleEditClick} ><PencilSquareIcon className="w-6 h-6 hover:text-logoOrange"/></button>
-                        {(!canHover &&
-                            <button onClick={onClick} ><EyeIcon className="w-6 h-6 hover:text-logoOrange"/></button>
-                        )}
-                        <button onClick={handleTrashClick} ><TrashIcon className="w-6 h-6 hover:text-logoOrange"/></button> 
-                    </div>
+                    {(canHover || areControlsShown) &&
+                        <div className="h-6 opacity-100 md:opacity-0 group-hover:opacity-100 text-logoYellow flex gap-5 items-center justify-center">
+                            <button onClick={handleEditClick} ><PencilSquareIcon className="w-6 h-6 hover:text-logoOrange"/></button>
+                            {(!canHover &&
+                                <button onClick={onClick} ><EyeIcon className="w-6 h-6 hover:text-logoOrange"/></button>
+                            )}
+                            <button onClick={handleTrashClick} ><TrashIcon className="w-6 h-6 hover:text-logoOrange"/></button> 
+                        </div>
+                    }
             </div>
         )}
 
