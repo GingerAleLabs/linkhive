@@ -16,6 +16,7 @@ module.exports = {
         hoveredLinkColor:'#FF2200',
         translucent:'#FFEFCA44',
         translucentOpaque:'#FFEFCAbb',
+        headerColor:"#FF7700"
       },
       fontFamily: {
         'handwriting': ['Cookie']

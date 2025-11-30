@@ -4,12 +4,10 @@ import CategoriesSection from "./components/CategoriesSection";
 import Footer from "./components/Footer";
 
 
-import Hive from "./assets/img/hive.jpg"
-
 function App() {
   return (
     <>
-      <div style={{ backgroundImage: `url(${Hive})` }}>
+      <div className="bg-headerColor">
         <Header/>
         <AddLink/>
       </div>
